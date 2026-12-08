@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banco de Questões — Previdenciário RGPS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f4f1eb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#222;line-height:1.55;padding:24px 16px 60px}
+.wrap{max-width:860px;margin:0 auto}
+.badge{display:inline-block;background:#1a2a4a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:8px;margin-bottom:14px}
+h1{font-size:26px;color:#1a2a4a;margin-bottom:4px}
+.sub{color:#6b6b6b;font-size:14px;margin-bottom:20px}
+.stats{background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+.srow{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:12px}
+.st{display:flex;flex-direction:column}
+.st b{font-size:24px;color:#1a2a4a}
+.st.ok b{color:#2e7d32}.st.no b{color:#c62828}
+.st span{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.04em}
+.bar{height:8px;background:#e8e4da;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#1a2a4a;transition:width .3s}
+.ptxt{font-size:12px;color:#777;margin-top:6px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.nav button{width:38px;height:38px;border:1px solid #ddd6c8;background:#ece8df;border-radius:8px;font-weight:700;color:#555;cursor:pointer;font-size:13px}
+.nav button.act{background:#1a2a4a;color:#fff;border-color:#1a2a4a}
+.nav button.ok{background:#dff0e0;border-color:#9cc9a0;color:#2e7d32}
+.nav button.no{background:#fbe1e1;border-color:#e6a3a3;color:#c62828}
+.nav button.act.ok,.nav button.act.no{outline:3px solid #1a2a4a;outline-offset:1px}
+.qc{display:none;background:#fff;border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.qc.vis{display:block}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.qtag{background:#dfe9f7;color:#1a2a4a;font-weight:700;font-size:12px;padding:4px 10px;border-radius:6px}
+.qex{color:#777;font-size:12.5px}
+.qt{font-weight:700;color:#1a2a4a;font-size:15px;margin:8px 0 10px}
+.en{background:#f7f5f0;border-left:4px solid #1a2a4a;padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.cm{font-weight:600;margin-bottom:12px;font-size:15px}
+.alt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid #e2ddd2;border-radius:10px;padding:11px 14px;margin-bottom:8px;cursor:pointer;font-size:14.5px;color:#222;font-family:inherit;line-height:1.5}
+.alt:hover:not(:disabled){border-color:#1a2a4a}
+.alt .lt{flex:0 0 28px;height:28px;border-radius:50%;background:#ece8df;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1a2a4a}
+.alt:disabled{cursor:default}
+.alt.cor{background:#e5f4e6;border-color:#66bb6a}.alt.cor .lt{background:#2e7d32;color:#fff}
+.alt.err{background:#fde8e8;border-color:#ef9a9a}.alt.err .lt{background:#c62828;color:#fff}
+.fb{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px}
+.fb.ok{display:block;background:#e5f4e6;color:#1b5e20}
+.fb.no{display:block;background:#fde8e8;color:#8e1c1c}
+.acts{display:none;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.acts.on{display:flex}
+.b1,.b2,.b3{font-family:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;background:#fff}
+.b1{border:1.5px solid #1a2a4a;color:#1a2a4a}
+.b2{border:1.5px solid #d48a1a;color:#a8650a}
+.b3{border:1.5px solid #bbb;color:#555}
+.gab{margin-left:auto;font-size:13px;color:#555}
+.gab b{color:#1a2a4a;font-size:15px}
+.fu{display:none;margin-top:12px;background:#d8e2f0;border-radius:10px;padding:12px 14px;font-size:14px}
+.ca{display:none;margin-top:12px;background:#fff8e6;border-left:4px solid #e0a12b;border-radius:0 10px 10px 0;padding:12px 14px;font-size:14px}
+.fu.on,.ca.on{display:block}
+.fu h4{color:#1a2a4a;margin-bottom:6px;font-size:14px}
+.ca h4{color:#a8650a;margin-bottom:6px;font-size:14px}
+.pager{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.pager button{font-family:inherit;background:#1a2a4a;color:#fff;border:none;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer;font-size:14px}
+.pager button:disabled{background:#b9b4aa;cursor:default}
+.pager span{color:#666;font-size:14px}
+.foot{text-align:center;color:#999;font-size:12px;margin-top:28px}
+@media(max-width:560px){h1{font-size:21px}.qc{padding:16px}.gab{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="badge">📌 Banco de Questões OAB · Direito Previdenciário</div>
+<h1>Regime Geral de Previdência Social</h1>
+<p class="sub">Beneficiários, qualidade de segurado, carência, benefícios em espécie e custeio (EC 103/2019; Leis 8.212 e 8.213/91) · Prof. Caqui · Master5 OAB</p>
+<div class="stats">
+ <div class="srow">
+  <div class="st"><b id="sR">0</b><span>Respondidas</span></div>
+  <div class="st ok"><b id="sA">0</b><span>Acertos</span></div>
+  <div class="st no"><b id="sE">0</b><span>Erros</span></div>
+ </div>
+ <div class="bar"><i id="pb"></i></div>
+ <div class="ptxt" id="pt"></div>
+</div>
+<div class="nav" id="nv"></div>
+<div id="qs"></div>
+<div class="pager">
+ <button id="bp" onclick="go(cur-1)">← Anterior</button>
+ <span id="pi"></span>
+ <button id="bn" onclick="go(cur+1)">Próxima →</button>
+</div>
+<p class="foot">Material elaborado por Sabrine Arantes @sabrinedireito · Uso pessoal · Proibida a reprodução e o repasse · Lei 9.610/98</p>
+</div>
+<script>
+function cl(t){return t.replace(/^(Correto|Errado)\s*[:!.]\s*/,'');}
+const QUESTOES = [
+ {
+  "num": 1,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Empregado doméstico",
+  "enunciado": "Lúcia trabalha como diarista na casa de uma família duas vezes por semana, há três anos.",
+  "comando": "Perante o RGPS, Lúcia é segurada obrigatória na categoria de:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "segurada facultativa.",
+   "B": "contribuinte individual.",
+   "C": "trabalhadora avulsa.",
+   "D": "empregada doméstica."
+  },
+  "feedbacks": {
+   "A": "Errado: ela exerce atividade remunerada, logo é obrigatória.",
+   "B": "Correto: até 2 dias por semana, é contribuinte individual.",
+   "C": "Errado: avulso exige intermediação do OGMO ou sindicato.",
+   "D": "Errado: doméstica é quem trabalha mais de 2 dias por semana."
+  },
+  "fundamento": "LC 150/2015, art. 1º: empregado doméstico é quem presta serviços de forma contínua, subordinada, onerosa e pessoal, a pessoa ou família, no âmbito residencial, por mais de 2 dias por semana.",
+  "caqui": "Até 2 dias: contribuinte individual. Mais de 2: doméstica."
+ },
+ {
+  "num": 2,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Atividades concomitantes",
+  "enunciado": "Rui é empregado de um banco e, nos fins de semana, presta serviços como fotógrafo autônomo.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "Rui é segurado obrigatório em relação a cada uma das atividades.",
+   "B": "Rui é segurado apenas como empregado, pois esta é a atividade principal.",
+   "C": "A atividade de fotógrafo o torna segurado facultativo.",
+   "D": "Rui pode escolher em qual categoria quer contribuir."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 11, § 2º.",
+   "B": "Errado: a lei não fala em atividade principal.",
+   "C": "Errado: atividade remunerada gera filiação obrigatória.",
+   "D": "Errado: a filiação é obrigatória."
+  },
+  "fundamento": "Lei 8.213/91, art. 11, § 2º: todo aquele que exercer, concomitantemente, mais de uma atividade remunerada sujeita ao RGPS é obrigatoriamente filiado em relação a cada uma delas.",
+  "caqui": "Duas atividades, duas filiações (respeitado o teto)."
+ },
+ {
+  "num": 3,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Segurado especial",
+  "enunciado": "Sobre o segurado especial, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "Pode ter empregados permanentes sem perder a condição.",
+   "B": "É o empresário rural que explora grande propriedade.",
+   "C": "É segurado facultativo.",
+   "D": "É o produtor rural, pescador artesanal ou extrativista em regime de economia familiar, incluindo cônjuge e filhos maiores de 16 anos que trabalhem com o grupo."
+  },
+  "feedbacks": {
+   "A": "Errado: não pode ter empregados permanentes.",
+   "B": "Errado: o limite é de até 4 módulos fiscais.",
+   "C": "Errado: é segurado obrigatório.",
+   "D": "Correto: art. 11, VII."
+  },
+  "fundamento": "Lei 8.213/91, art. 11, VII: segurado especial é a pessoa física residente no imóvel rural ou em aglomerado próximo que, individualmente ou em regime de economia familiar, explore atividade agropecuária em área de até 4 módulos fiscais, ou seja pescador artesanal, bem como o cônjuge e o filho maior de 16 anos que trabalhem com o grupo familiar.",
+  "caqui": "Pequeno, familiar e sem empregado permanente: segurado especial."
+ },
+ {
+  "num": 4,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Facultativo e RPPS",
+  "enunciado": "Marta é servidora pública efetiva vinculada a regime próprio e quer contribuir também ao RGPS como facultativa.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "É possível, desde que pague 20%.",
+   "B": "É vedada a filiação ao RGPS, como facultativo, de pessoa participante de regime próprio.",
+   "C": "É possível pelo plano simplificado.",
+   "D": "É obrigatória."
+  },
+  "feedbacks": {
+   "A": "Errado: há vedação constitucional.",
+   "B": "Correto: CF, art. 201, § 5º.",
+   "C": "Errado: a vedação vale para qualquer alíquota.",
+   "D": "Errado: não há filiação obrigatória sem atividade."
+  },
+  "fundamento": "CF, art. 201, § 5º: é vedada a filiação ao regime geral de previdência social, na qualidade de segurado facultativo, de pessoa participante de regime próprio de previdência.",
+  "caqui": "Servidor com RPPS não \"pega carona\" no RGPS como facultativo."
+ },
+ {
+  "num": 5,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Facultativo — idade",
+  "enunciado": "Bia, estudante de 15 anos que não trabalha, quer se inscrever como segurada facultativa.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "Não é possível, pois a idade mínima para o facultativo é de 16 anos.",
+   "B": "É possível a partir dos 14 anos.",
+   "C": "É possível, pois o estudante é exemplo de facultativo.",
+   "D": "É possível com autorização dos pais."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 13 da Lei 8.213/91.",
+   "B": "Errado: 14 anos é só para o aprendiz (obrigatório).",
+   "C": "Errado: falta a idade mínima.",
+   "D": "Errado: a autorização não supre a idade."
+  },
+  "fundamento": "Lei 8.213/91, art. 13: é segurado facultativo o maior de 14 anos (texto legal original), mas o Decreto 3.048/99 (art. 11) e a CF, art. 7º, XXXIII, fixam a idade mínima de 16 anos.",
+  "caqui": "Facultativo: a partir dos 16."
+ },
+ {
+  "num": 6,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Classes de dependentes",
+  "enunciado": "Paulo faleceu deixando a esposa e a mãe, que comprovadamente dependia dele economicamente.",
+  "comando": "A pensão por morte será devida:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "à esposa e à mãe, em partes iguais.",
+   "B": "à esposa (2/3) e à mãe (1/3).",
+   "C": "apenas à esposa, pois a existência de dependente da 1ª classe exclui os das classes seguintes.",
+   "D": "apenas à mãe, pois comprovou dependência."
+  },
+  "feedbacks": {
+   "A": "Errado: as classes não concorrem entre si.",
+   "B": "Errado: não há essa divisão.",
+   "C": "Correto: art. 16, § 1º.",
+   "D": "Errado: a mãe é da 2ª classe."
+  },
+  "fundamento": "Lei 8.213/91, art. 16, § 1º: a existência de dependente de qualquer das classes deste artigo exclui do direito às prestações os das classes seguintes.",
+  "caqui": "A 1ª classe passa na frente e fecha a porta."
+ },
+ {
+  "num": 7,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Dependência presumida",
+  "enunciado": "Assinale a hipótese em que a dependência econômica é presumida.",
+  "comando": "",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "Irmão de 17 anos do segurado.",
+   "B": "Enteado do segurado.",
+   "C": "Filho de 19 anos do segurado.",
+   "D": "Pais do segurado."
+  },
+  "feedbacks": {
+   "A": "Errado: irmão deve comprovar.",
+   "B": "Errado: o enteado deve comprovar a dependência.",
+   "C": "Correto: filho menor de 21 é da 1ª classe.",
+   "D": "Errado: pais devem comprovar."
+  },
+  "fundamento": "Lei 8.213/91, art. 16, § 4º: a dependência econômica das pessoas indicadas no inciso I é presumida e a das demais deve ser comprovada. § 2º: o enteado e o menor tutelado equiparam-se a filho mediante declaração do segurado e desde que comprovada a dependência econômica.",
+  "caqui": "Presunção só na 1ª classe — e o enteado ainda precisa provar."
+ },
+ {
+  "num": 8,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Filho universitário",
+  "enunciado": "A filha do segurado falecido, estudante universitária, completou 21 anos e pediu a prorrogação da pensão até os 24 anos.",
+  "comando": "Segundo o STJ:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "o pedido deve ser deferido, por analogia ao imposto de renda.",
+   "B": "a pensão cessa aos 21 anos, não havendo prorrogação para universitário.",
+   "C": "a pensão é vitalícia.",
+   "D": "a pensão se prorroga até a conclusão do curso."
+  },
+  "feedbacks": {
+   "A": "Errado: não há analogia possível.",
+   "B": "Correto: STJ, Tema 643.",
+   "C": "Errado: a pensão de filho é temporária.",
+   "D": "Errado: não há previsão legal."
+  },
+  "fundamento": "STJ, Tema 643 (REsp 1.369.832): não há falar em restabelecimento da pensão por morte ao beneficiário, maior de 21 anos e não inválido, diante da taxatividade da lei previdenciária, porquanto não é dado ao Poder Judiciário legislar positivamente.",
+  "caqui": "Faculdade não estica pensão: 21 anos e acabou."
+ },
+ {
+  "num": 9,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Prova da união estável",
+  "enunciado": "Após a morte do companheiro, Rosa pediu pensão por morte, apresentando apenas testemunhas da união estável.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "Exige-se escritura pública obrigatoriamente.",
+   "B": "A união estável não gera direito à pensão.",
+   "C": "Exige-se início de prova material contemporânea, produzida em período não superior a 24 meses anterior ao óbito.",
+   "D": "A prova testemunhal basta."
+  },
+  "feedbacks": {
+   "A": "Errado: basta início de prova material.",
+   "B": "Errado: o companheiro é dependente de 1ª classe.",
+   "C": "Correto: art. 16, § 5º.",
+   "D": "Errado: a prova exclusivamente testemunhal não é admitida."
+  },
+  "fundamento": "Lei 8.213/91, art. 16, § 5º (Lei 13.846/2019): as provas de união estável e de dependência econômica exigem início de prova material contemporânea dos fatos, produzido em período não superior a 24 meses anterior à data do óbito ou do recolhimento à prisão, não admitida a prova exclusivamente testemunhal.",
+  "caqui": "Testemunha sozinha não basta: precisa de um \"papel\" dos últimos 2 anos."
+ },
+ {
+  "num": 10,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Período de graça — regra",
+  "enunciado": "Júlio, empregado com 5 anos de contribuição, foi demitido e não voltou a contribuir nem se registrou como desempregado.",
+  "comando": "Ele mantém a qualidade de segurado por até:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "36 meses.",
+   "B": "24 meses.",
+   "C": "12 meses.",
+   "D": "6 meses."
+  },
+  "feedbacks": {
+   "A": "Errado: exigiria as duas prorrogações.",
+   "B": "Errado: não há prorrogação comprovada.",
+   "C": "Correto: art. 15, II.",
+   "D": "Errado: 6 meses é para o facultativo."
+  },
+  "fundamento": "Lei 8.213/91, art. 15, II: mantém a qualidade de segurado, independentemente de contribuições, até 12 meses após a cessação das contribuições, o segurado que deixar de exercer atividade remunerada.",
+  "caqui": "Regra: 12 meses. Facultativo: 6."
+ },
+ {
+  "num": 11,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Período de graça — prorrogações",
+  "enunciado": "Ana contribuiu como empregada por 15 anos sem interrupção, foi demitida e registrou-se no SINE como desempregada.",
+  "comando": "O período de graça será de até:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "12 meses.",
+   "B": "24 meses.",
+   "C": "36 meses.",
+   "D": "sem limite de prazo."
+  },
+  "feedbacks": {
+   "A": "Errado: há duas prorrogações.",
+   "B": "Errado: cabem as duas prorrogações.",
+   "C": "Correto: 12 + 12 (mais de 120 contribuições) + 12 (desemprego).",
+   "D": "Errado: o prazo indeterminado é para quem está em benefício."
+  },
+  "fundamento": "Lei 8.213/91, art. 15, § 1º: o prazo do inciso II será prorrogado para até 24 meses se o segurado já tiver pago mais de 120 contribuições mensais sem interrupção. § 2º: os prazos serão acrescidos de 12 meses para o segurado desempregado, comprovada essa situação pelo registro no órgão próprio.",
+  "caqui": "12 + 12 + 12 = 36."
+ },
+ {
+  "num": 12,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Período de graça — facultativo",
+  "enunciado": "Teresa, dona de casa, contribuía como segurada facultativa e parou de pagar.",
+  "comando": "Ela mantém a qualidade de segurada por até:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "12 meses.",
+   "B": "6 meses.",
+   "C": "3 meses.",
+   "D": "24 meses."
+  },
+  "feedbacks": {
+   "A": "Errado: 12 meses é para o obrigatório.",
+   "B": "Correto: art. 15, VI.",
+   "C": "Errado: 3 meses é para o militar licenciado.",
+   "D": "Errado: não há prorrogação."
+  },
+  "fundamento": "Lei 8.213/91, art. 15, VI: até 6 meses após a cessação das contribuições, o segurado facultativo.",
+  "caqui": "Facultativo: 6 meses de \"plano ativo\"."
+ },
+ {
+  "num": 13,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Pensão sem qualidade de segurado",
+  "enunciado": "Sérgio parou de contribuir em 2018, quando já tinha completado todos os requisitos para se aposentar, mas não pediu o benefício. Morreu em 2025.",
+  "comando": "Seus dependentes:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "têm direito apenas ao auxílio-reclusão.",
+   "B": "não têm direito à pensão, pois ele perdeu a qualidade de segurado.",
+   "C": "têm direito à pensão, pois ele preencheu os requisitos para a aposentadoria antes do óbito.",
+   "D": "têm direito a pensão limitada a 4 meses."
+  },
+  "feedbacks": {
+   "A": "Errado: auxílio-reclusão exige prisão.",
+   "B": "Errado: o direito adquirido protege os dependentes.",
+   "C": "Correto: Súmula 416 do STJ.",
+   "D": "Errado: não há essa limitação."
+  },
+  "fundamento": "Súmula 416 do STJ: é devida a pensão por morte aos dependentes do segurado que, apesar de ter perdido essa qualidade, preencheu os requisitos legais para a obtenção de aposentadoria até a data do seu óbito. Lei 8.213/91, art. 102, § 2º.",
+  "caqui": "Direito adquirido não \"vence\"."
+ },
+ {
+  "num": 14,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Carência — números",
+  "enunciado": "Assinale a alternativa que indica corretamente a carência dos benefícios.",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "Auxílio por incapacidade: 12; auxílio-reclusão: isento; aposentadoria programada: 120.",
+   "B": "Auxílio por incapacidade: 12; auxílio-reclusão: 24; aposentadoria programada: 180.",
+   "C": "Auxílio por incapacidade: 10; auxílio-reclusão: 24; aposentadoria programada: 180.",
+   "D": "Auxílio por incapacidade: 24; auxílio-reclusão: 12; aposentadoria programada: 180."
+  },
+  "feedbacks": {
+   "A": "Errado: o auxílio-reclusão exige 24; a aposentadoria, 180.",
+   "B": "Correto: art. 25, I, II e IV.",
+   "C": "Errado: o auxílio por incapacidade exige 12.",
+   "D": "Errado: os números estão trocados."
+  },
+  "fundamento": "Lei 8.213/91, art. 25: I — auxílio por incapacidade temporária e aposentadoria por incapacidade permanente: 12 contribuições; II — aposentadorias programada e especial: 180; IV — auxílio-reclusão: 24.",
+  "caqui": "\"12 para adoecer, 24 para ser preso, 180 para se aposentar.\""
+ },
+ {
+  "num": 15,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Acidente de qualquer natureza",
+  "enunciado": "Filiada há 2 meses, Cláudia caiu da escada em casa e ficou incapacitada para o trabalho por 3 meses.",
+  "comando": "Quanto ao auxílio por incapacidade temporária:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "é devido, pois o acidente de qualquer natureza dispensa carência.",
+   "B": "é devido após 6 contribuições.",
+   "C": "é devido apenas se o acidente for do trabalho.",
+   "D": "é indevido, por falta de 12 contribuições."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 26, II.",
+   "B": "Errado: a metade da carência é para quem perdeu a qualidade.",
+   "C": "Errado: vale para acidente de qualquer natureza.",
+   "D": "Errado: há isenção de carência."
+  },
+  "fundamento": "Lei 8.213/91, art. 26, II: independe de carência a concessão de auxílio por incapacidade temporária e aposentadoria por incapacidade permanente nos casos de acidente de qualquer natureza ou causa e de doença profissional ou do trabalho.",
+  "caqui": "Acidente, de qualquer tipo: carência zero."
+ },
+ {
+  "num": 16,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Salário-maternidade e carência",
+  "enunciado": "Fernanda, contribuinte individual, pagou apenas 3 contribuições antes do parto e teve o salário-maternidade negado por falta de 10 contribuições.",
+  "comando": "Segundo o STF, a negativa é:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "correta, pois a lei exige 10 contribuições da contribuinte individual.",
+   "B": "incorreta, pois basta 1 ano de filiação.",
+   "C": "incorreta, pois é inconstitucional exigir carência para o salário-maternidade da contribuinte individual.",
+   "D": "correta, mas a carência é de 12 contribuições."
+  },
+  "feedbacks": {
+   "A": "Errado: o STF declarou a exigência inconstitucional.",
+   "B": "Errado: não existe esse requisito.",
+   "C": "Correto: STF, ADI 2.110 (2024).",
+   "D": "Errado: não há carência."
+  },
+  "fundamento": "STF, ADI 2.110 (março de 2024): é inconstitucional a exigência de carência de 10 contribuições (art. 25, III, da Lei 8.213/91) para o salário-maternidade das seguradas contribuintes individuais, especiais e facultativas, por violação à isonomia.",
+  "caqui": "Maternidade não espera carência — para nenhuma segurada."
+ },
+ {
+  "num": 17,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Benefícios isentos de carência",
+  "enunciado": "Assinale o benefício que exige carência.",
+  "comando": "",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "Aposentadoria especial.",
+   "B": "Salário-família.",
+   "C": "Pensão por morte.",
+   "D": "Auxílio-acidente."
+  },
+  "feedbacks": {
+   "A": "Correto: exige 180 contribuições.",
+   "B": "Errado: isento (art. 26, I).",
+   "C": "Errado: isenta (art. 26, I).",
+   "D": "Errado: isento (art. 26, I)."
+  },
+  "fundamento": "Lei 8.213/91, art. 26, I: independe de carência a concessão de pensão por morte, salário-família e auxílio-acidente. Art. 25, II: aposentadoria especial exige 180 contribuições.",
+  "caqui": "Morte, família e acidente: sem carência."
+ },
+ {
+  "num": 18,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Reaquisição da qualidade",
+  "enunciado": "Hugo perdeu a qualidade de segurado e voltou a contribuir. Agora precisa de auxílio por incapacidade temporária por doença comum.",
+  "comando": "Quantas contribuições ele precisa, após a nova filiação?",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "Nenhuma.",
+   "B": "6.",
+   "C": "4.",
+   "D": "12."
+  },
+  "feedbacks": {
+   "A": "Errado: doença comum exige carência.",
+   "B": "Correto: art. 27-A.",
+   "C": "Errado: a regra antiga de 1/3 foi substituída.",
+   "D": "Errado: com perda da qualidade, conta metade."
+  },
+  "fundamento": "Lei 8.213/91, art. 27-A (Lei 13.846/2019): na hipótese de perda da qualidade de segurado, para fins da concessão dos benefícios de auxílio por incapacidade, aposentadoria por incapacidade, salário-maternidade e auxílio-reclusão, o segurado deverá contar, a partir da data da nova filiação, com metade dos períodos de carência.",
+  "caqui": "Perdeu e voltou? Metade da carência: 12 → 6."
+ },
+ {
+  "num": 19,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Contagem da carência",
+  "enunciado": "Lívia, contribuinte individual, pagou em atraso 10 meses de contribuições anteriores ao seu primeiro pagamento em dia.",
+  "comando": "Para fins de carência, essas contribuições:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "contam normalmente.",
+   "B": "contam se pagas com juros.",
+   "C": "contam pela metade.",
+   "D": "não contam, pois só se considera a partir do primeiro recolhimento sem atraso."
+  },
+  "feedbacks": {
+   "A": "Errado: o art. 27, II, afasta.",
+   "B": "Errado: os juros não mudam a regra.",
+   "C": "Errado: não há contagem parcial.",
+   "D": "Correto: art. 27, II."
+  },
+  "fundamento": "Lei 8.213/91, art. 27, II: para cômputo do período de carência, serão consideradas as contribuições realizadas a contar da data de efetivo pagamento da primeira contribuição sem atraso, não sendo consideradas para este fim as contribuições recolhidas com atraso referentes a competências anteriores, no caso dos segurados contribuinte individual, especial e facultativo.",
+  "caqui": "Para o CI, a carência começa no primeiro pagamento em dia."
+ },
+ {
+  "num": 20,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Aposentadoria programada",
+  "enunciado": "Após a EC 103/2019, um homem que se filiou ao RGPS em 2021 poderá se aposentar pela regra permanente com:",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "60 anos de idade e 35 anos de contribuição.",
+   "B": "65 anos de idade e 20 anos de contribuição.",
+   "C": "62 anos de idade e 15 anos de contribuição.",
+   "D": "65 anos de idade e 15 anos de contribuição."
+  },
+  "feedbacks": {
+   "A": "Errado: não há essa regra.",
+   "B": "Correto: EC 103/2019, art. 19.",
+   "C": "Errado: 62 é a idade da mulher.",
+   "D": "Errado: 15 anos é para homem filiado até 13/11/2019."
+  },
+  "fundamento": "EC 103/2019, art. 19: até que lei disponha, o segurado filiado após a EC será aposentado aos 62 anos de idade, se mulher, e 65 anos, se homem, com 15 anos de tempo de contribuição, se mulher, e 20 anos, se homem.",
+  "caqui": "\"62 ELA, 65 ELE\"; 15 ela, 20 ele."
+ },
+ {
+  "num": 21,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Cálculo da aposentadoria",
+  "enunciado": "Mulher se aposentou pela regra permanente com 25 anos de contribuição. A média dos seus salários de contribuição é de R$ 5.000,00.",
+  "comando": "O valor da aposentadoria será de:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "R$ 4.000,00.",
+   "B": "R$ 3.500,00.",
+   "C": "R$ 5.000,00.",
+   "D": "R$ 3.000,00."
+  },
+  "feedbacks": {
+   "A": "Correto: 60% + 2% × 10 = 80% de R$ 5.000,00.",
+   "B": "Errado: aplicou-se o excedente de 20 anos, regra do homem.",
+   "C": "Errado: 100% é exceção.",
+   "D": "Errado: faltou o acréscimo de 2% por ano."
+  },
+  "fundamento": "EC 103/2019, art. 26, § 2º: o valor corresponde a 60% da média, com acréscimo de 2 pontos percentuais para cada ano que exceder 20 anos de contribuição; § 5º: para a mulher, o acréscimo conta a partir de 15 anos.",
+  "caqui": "Mulher: excedente de 15. 25 − 15 = 10 anos → 80%."
+ },
+ {
+  "num": 22,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Aposentadoria especial e EPI",
+  "enunciado": "Metalúrgico exposto a ruído acima dos limites de tolerância usou EPI declarado eficaz no PPP.",
+  "comando": "Segundo o STF, esse tempo:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "não é especial, pois o EPI eficaz neutraliza o agente nocivo.",
+   "B": "é especial apenas até 1997.",
+   "C": "continua sendo especial, pois, no caso de ruído, o EPI não descaracteriza o tempo especial.",
+   "D": "é especial apenas se o EPI for fornecido pelo empregado."
+  },
+  "feedbacks": {
+   "A": "Errado: o ruído é exceção.",
+   "B": "Errado: não há esse marco.",
+   "C": "Correto: STF, ARE 664.335 (Tema 555).",
+   "D": "Errado: não há essa distinção."
+  },
+  "fundamento": "STF, ARE 664.335 (Tema 555): o direito à aposentadoria especial pressupõe a efetiva exposição a agente nocivo; se o EPI for realmente capaz de neutralizar a nocividade, não há respaldo para a aposentadoria especial. Na hipótese de exposição a ruído acima dos limites de tolerância, a declaração do empregador sobre a eficácia do EPI não descaracteriza o tempo especial.",
+  "caqui": "Protetor auricular não \"desliga\" o barulho para o corpo."
+ },
+ {
+  "num": 23,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Grande invalidez",
+  "enunciado": "Sobre o acréscimo de 25% do art. 45 da Lei 8.213/91, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "É devido a qualquer aposentado que precise de cuidador.",
+   "B": "É limitado ao teto do RGPS.",
+   "C": "Integra a pensão por morte.",
+   "D": "É devido ao aposentado por incapacidade permanente que necessite da assistência permanente de outra pessoa, ainda que o valor supere o teto."
+  },
+  "feedbacks": {
+   "A": "Errado: o STF vedou a extensão às demais aposentadorias.",
+   "B": "Errado: pode ultrapassar o teto.",
+   "C": "Errado: cessa com a morte do aposentado.",
+   "D": "Correto: art. 45 e STF, Tema 1.095."
+  },
+  "fundamento": "Lei 8.213/91, art. 45: o valor da aposentadoria por invalidez do segurado que necessitar da assistência permanente de outra pessoa será acrescido de 25%, devido ainda que o valor ultrapasse o limite máximo legal, e não incorporável à pensão. STF, Tema 1.095: vedada a extensão às demais aposentadorias.",
+  "caqui": "+25% só para a aposentadoria por incapacidade."
+ },
+ {
+  "num": 24,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Auxílio por incapacidade — empregado",
+  "enunciado": "Davi, empregado, ficou incapacitado por 40 dias em razão de uma cirurgia.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "O INSS paga a partir do 31º dia.",
+   "B": "A empresa paga todo o período.",
+   "C": "A empresa paga os 15 primeiros dias, e o INSS paga a partir do 16º dia.",
+   "D": "O INSS paga todo o período."
+  },
+  "feedbacks": {
+   "A": "Errado: o 31º dia é marco do requerimento tardio.",
+   "B": "Errado: o INSS paga após o 15º dia.",
+   "C": "Correto: arts. 60 e 43 da Lei 8.213/91.",
+   "D": "Errado: os 15 primeiros dias são da empresa."
+  },
+  "fundamento": "Lei 8.213/91, art. 60: o auxílio por incapacidade temporária será devido ao segurado empregado a contar do 16º dia do afastamento da atividade; § 3º: durante os primeiros 15 dias, incumbe à empresa pagar ao segurado empregado o seu salário integral.",
+  "caqui": "15 dias da empresa, depois INSS."
+ },
+ {
+  "num": 25,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Doença preexistente",
+  "enunciado": "Gabriel já tinha doença cardíaca incapacitante quando se filiou ao RGPS como contribuinte individual. Após 12 contribuições, pediu auxílio por incapacidade pela mesma doença, que não se agravou.",
+  "comando": "O benefício:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "é devido como auxílio-acidente.",
+   "B": "é devido pela metade.",
+   "C": "é devido, pois cumpriu a carência.",
+   "D": "é indevido, pois a doença e a incapacidade são preexistentes à filiação, sem progressão ou agravamento."
+  },
+  "feedbacks": {
+   "A": "Errado: não houve acidente.",
+   "B": "Errado: não há benefício parcial.",
+   "C": "Errado: a preexistência impede.",
+   "D": "Correto: art. 59, § 1º."
+  },
+  "fundamento": "Lei 8.213/91, art. 59, § 1º: não será devido o auxílio por incapacidade ao segurado que se filiar ao RGPS já portador da doença ou da lesão invocada como causa para o benefício, exceto quando a incapacidade sobrevier por motivo de progressão ou agravamento da doença ou lesão.",
+  "caqui": "Quem entra no seguro já doente não pode cobrar por essa doença — salvo se piorar."
+ },
+ {
+  "num": 26,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Auxílio-acidente — beneficiários",
+  "enunciado": "Roberto, contribuinte individual (eletricista autônomo), sofreu acidente e ficou com sequela que reduziu sua capacidade de trabalho.",
+  "comando": "Quanto ao auxílio-acidente:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "é devido no valor de 1 salário mínimo.",
+   "B": "é devido, por ser benefício sem carência.",
+   "C": "é devido apenas se o acidente for de trabalho.",
+   "D": "é indevido, pois o contribuinte individual não está entre os beneficiários do auxílio-acidente."
+  },
+  "feedbacks": {
+   "A": "Errado: o valor é de 50% e, aqui, não é devido.",
+   "B": "Errado: a isenção de carência não amplia os beneficiários.",
+   "C": "Errado: a natureza do acidente não muda a exclusão.",
+   "D": "Correto: art. 18, § 1º."
+  },
+  "fundamento": "Lei 8.213/91, art. 18, § 1º: somente poderão beneficiar-se do auxílio-acidente os segurados empregado, empregado doméstico, trabalhador avulso e segurado especial.",
+  "caqui": "Auxílio-acidente: E-DO-A-ES. Ficam de fora CI e facultativo."
+ },
+ {
+  "num": 27,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Auxílio-acidente — natureza",
+  "enunciado": "Sobre o auxílio-acidente, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "Pode ser acumulado com aposentadoria.",
+   "B": "Tem natureza indenizatória, corresponde a 50% do salário de benefício e pode ser acumulado com o salário, mas não com aposentadoria.",
+   "C": "Substitui o salário e não pode ser inferior ao mínimo.",
+   "D": "Exige carência de 12 contribuições."
+  },
+  "feedbacks": {
+   "A": "Errado: vedado desde a Lei 9.528/97.",
+   "B": "Correto: art. 86.",
+   "C": "Errado: é indenização, podendo ser inferior ao mínimo.",
+   "D": "Errado: é isento de carência."
+  },
+  "fundamento": "Lei 8.213/91, art. 86: o auxílio-acidente será concedido, como indenização, ao segurado quando, após consolidação das lesões decorrentes de acidente de qualquer natureza, resultarem sequelas que impliquem redução da capacidade para o trabalho que habitualmente exercia. § 1º: 50% do salário de benefício, até a véspera de qualquer aposentadoria.",
+  "caqui": "Indeniza a sequela: trabalha e recebe; aposenta e perde."
+ },
+ {
+  "num": 28,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Salário-maternidade e internação",
+  "enunciado": "Após o parto, o bebê de Joana, empregada, ficou internado na UTI neonatal por 40 dias por complicações do parto.",
+  "comando": "Segundo a Lei 15.222/2025, o salário-maternidade:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "é prorrogado por 60 dias, apenas.",
+   "B": "é suspenso durante a internação.",
+   "C": "é de 120 dias contados do parto, sem prorrogação.",
+   "D": "é devido durante a internação e por mais 120 dias após a alta."
+  },
+  "feedbacks": {
+   "A": "Errado: 60 dias é a prorrogação da Empresa Cidadã.",
+   "B": "Errado: é pago durante a internação.",
+   "C": "Errado: a lei prevê a prorrogação.",
+   "D": "Correto: art. 71, § 3º."
+  },
+  "fundamento": "Lei 8.213/91, art. 71, § 3º (Lei 15.222/2025): em caso de internação hospitalar da segurada ou do recém-nascido, com duração superior a 2 semanas, relacionada a complicações médicas do parto, o salário-maternidade é devido durante o período de internação e por mais 120 dias após a alta, descontado o tempo de benefício recebido antes do parto.",
+  "caqui": "Mãe e bebê em casa: aí começam os 120 dias."
+ },
+ {
+  "num": 29,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Salário-maternidade na adoção",
+  "enunciado": "Marcos, segurado empregado, adotou uma criança de 3 anos. Sua esposa não é segurada.",
+  "comando": "Assinale a afirmativa correta.",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "O benefício é de 5 dias.",
+   "B": "Marcos tem direito a salário-maternidade por 120 dias.",
+   "C": "O benefício depende da idade da criança.",
+   "D": "Não há salário-maternidade para homens."
+  },
+  "feedbacks": {
+   "A": "Errado: 5 dias é a licença-paternidade.",
+   "B": "Correto: art. 71-A.",
+   "C": "Errado: a duração não depende da idade.",
+   "D": "Errado: o art. 71-A abrange o segurado."
+  },
+  "fundamento": "Lei 8.213/91, art. 71-A: ao segurado ou segurada da Previdência Social que adotar ou obtiver guarda judicial para fins de adoção de criança é devido salário-maternidade pelo período de 120 dias.",
+  "caqui": "Na adoção, o benefício é de quem adota — homem ou mulher."
+ },
+ {
+  "num": 30,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Salário-família",
+  "enunciado": "Sobre o salário-família, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "É devido ao empregado (inclusive doméstico) e ao avulso de baixa renda, por filho até 14 anos ou inválido.",
+   "B": "É devido a todos os segurados, independentemente da renda.",
+   "C": "É devido ao contribuinte individual.",
+   "D": "Exige carência de 12 contribuições."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 65 e CF, art. 201, IV.",
+   "B": "Errado: só para baixa renda.",
+   "C": "Errado: o CI não recebe.",
+   "D": "Errado: é isento de carência."
+  },
+  "fundamento": "Lei 8.213/91, art. 65: o salário-família será devido, mensalmente, ao segurado empregado, inclusive o doméstico, e ao segurado trabalhador avulso, na proporção do respectivo número de filhos ou equiparados. CF, art. 201, IV: para os dependentes dos segurados de baixa renda.",
+  "caqui": "Salário-família: baixa renda, filho até 14."
+ },
+ {
+  "num": 31,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Valor da pensão",
+  "enunciado": "Segurado aposentado com benefício de R$ 4.000,00 morreu deixando a esposa e dois filhos menores. Nenhum deles é inválido ou tem deficiência.",
+  "comando": "O valor total da pensão será de:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "R$ 4.000,00.",
+   "B": "R$ 3.200,00.",
+   "C": "R$ 2.400,00.",
+   "D": "R$ 2.000,00."
+  },
+  "feedbacks": {
+   "A": "Errado: 100% só com 5 dependentes ou dependente inválido.",
+   "B": "Correto: 50% + 3 × 10% = 80%.",
+   "C": "Errado: faltou um dependente.",
+   "D": "Errado: faltaram os 10% por dependente."
+  },
+  "fundamento": "EC 103/2019, art. 23: a pensão por morte será equivalente a uma cota familiar de 50% do valor da aposentadoria, acrescida de cotas de 10 pontos percentuais por dependente, até o máximo de 100%.",
+  "caqui": "50% de base + 10% por cabeça."
+ },
+ {
+  "num": 32,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Reversão de cotas",
+  "enunciado": "Na pensão por morte paga a uma viúva e a um filho, o filho completou 21 anos.",
+  "comando": "Segundo a EC 103/2019:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "a cota do filho reverte integralmente à viúva.",
+   "B": "a pensão inteira se extingue.",
+   "C": "a viúva passa a receber 100%.",
+   "D": "a cota do filho se extingue e não reverte à viúva."
+  },
+  "feedbacks": {
+   "A": "Errado: as cotas não revertem.",
+   "B": "Errado: a viúva continua recebendo.",
+   "C": "Errado: ela fica com 60%.",
+   "D": "Correto: EC 103/2019, art. 23, § 1º."
+  },
+  "fundamento": "EC 103/2019, art. 23, § 1º: as cotas por dependente cessarão com a perda dessa qualidade e não serão reversíveis aos demais dependentes, preservado o valor de 100% da pensão por morte quando o número de dependentes remanescente for igual ou superior a 5.",
+  "caqui": "Saiu um dependente, sai a cota dele junto."
+ },
+ {
+  "num": 33,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Duração da pensão do cônjuge",
+  "enunciado": "Laura, com 35 anos, ficou viúva. O marido tinha 10 anos de contribuição e eram casados havia 6 anos. A morte decorreu de doença comum.",
+  "comando": "A pensão de Laura durará:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "15 anos.",
+   "B": "20 anos.",
+   "C": "4 meses.",
+   "D": "de forma vitalícia."
+  },
+  "feedbacks": {
+   "A": "Correto: 31 a 41 anos → 15 anos.",
+   "B": "Errado: 20 anos é para 42 a 44.",
+   "C": "Errado: cumpridos 18 contribuições e 2 anos de casamento.",
+   "D": "Errado: vitalícia só a partir de 45."
+  },
+  "fundamento": "Lei 8.213/91, art. 77, § 2º, V, \"c\", com a Portaria ME nº 424/2020: menos de 22 anos — 3 anos; 22 a 27 — 6; 28 a 30 — 10; 31 a 41 — 15; 42 a 44 — 20; 45 ou mais — vitalícia.",
+  "caqui": "A pensão do cônjuge acompanha a idade: só vira vitalícia aos 45."
+ },
+ {
+  "num": 34,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Pensão de 4 meses",
+  "enunciado": "Lucas, 30 anos, casou-se com Mara há 1 ano. Ela, segurada com 50 contribuições, morreu de doença comum.",
+  "comando": "A pensão de Lucas durará:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "4 meses.",
+   "B": "10 anos.",
+   "C": "de forma vitalícia.",
+   "D": "3 anos."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 77, § 2º, V, \"b\".",
+   "B": "Errado: falta o requisito de 2 anos de casamento.",
+   "C": "Errado: não é vitalícia.",
+   "D": "Errado: não há essa hipótese."
+  },
+  "fundamento": "Lei 8.213/91, art. 77, § 2º, V, \"b\": a pensão do cônjuge cessa em 4 meses se o óbito ocorrer sem que o segurado tenha vertido 18 contribuições mensais ou se o casamento ou a união estável tiverem sido iniciados em menos de 2 anos antes do óbito (salvo acidente ou doença profissional/do trabalho).",
+  "caqui": "Menos de 18 contribuições OU menos de 2 anos de casamento: 4 meses."
+ },
+ {
+  "num": 35,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Auxílio-reclusão",
+  "enunciado": "Tiago, segurado de baixa renda com 30 contribuições, foi preso em regime semiaberto. Tem esposa e uma filha.",
+  "comando": "Quanto ao auxílio-reclusão:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "é devido no valor da última remuneração.",
+   "B": "é devido ao próprio preso.",
+   "C": "é devido, pois cumpriu a carência de 24 contribuições.",
+   "D": "é indevido, pois só o recolhimento em regime fechado gera o benefício."
+  },
+  "feedbacks": {
+   "A": "Errado: o valor é de 1 salário mínimo.",
+   "B": "Errado: é benefício dos dependentes.",
+   "C": "Errado: falta o regime fechado.",
+   "D": "Correto: art. 80 (Lei 13.846/2019)."
+  },
+  "fundamento": "Lei 8.213/91, art. 80: o auxílio-reclusão será devido, nas condições da pensão por morte, aos dependentes do segurado de baixa renda recolhido à prisão em regime fechado, que não receber remuneração da empresa nem estiver em gozo de auxílio por incapacidade, pensão por morte, salário-maternidade, aposentadoria ou abono de permanência.",
+  "caqui": "Auxílio-reclusão: fechado, baixa renda, 24 contribuições, 1 salário mínimo."
+ },
+ {
+  "num": 36,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Prévio requerimento administrativo",
+  "enunciado": "Segurado ajuizou ação para obter aposentadoria por idade sem nunca ter pedido o benefício ao INSS. Não há notícia de entendimento do INSS contrário ao pedido.",
+  "comando": "Segundo o STF:",
+  "gabarito": "C",
+  "alternativas": {
+   "A": "é necessário esgotar todas as instâncias administrativas.",
+   "B": "a ação deve ser remetida ao INSS.",
+   "C": "falta interesse de agir, pois, em regra, é necessário o prévio requerimento administrativo.",
+   "D": "a ação deve prosseguir, pela inafastabilidade da jurisdição."
+  },
+  "feedbacks": {
+   "A": "Errado: não se exige o exaurimento.",
+   "B": "Errado: não há essa remessa.",
+   "C": "Correto: STF, RE 631.240 (Tema 350).",
+   "D": "Errado: o STF condiciona o interesse de agir."
+  },
+  "fundamento": "STF, RE 631.240 (Tema 350): a concessão de benefícios previdenciários depende de requerimento do interessado, não se caracterizando ameaça ou lesão a direito antes de sua apreciação e indeferimento pelo INSS, ou se excedido o prazo legal para sua análise. É bem de ver, no entanto, que a exigência de prévio requerimento não se confunde com o exaurimento das vias administrativas.",
+  "caqui": "Primeiro pede ao INSS; não precisa esgotar a via administrativa."
+ },
+ {
+  "num": 37,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Competência — acidente do trabalho",
+  "enunciado": "Empregado quer ajuizar ação contra o INSS para obter auxílio por incapacidade decorrente de acidente do trabalho.",
+  "comando": "A competência é da:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "Justiça do Trabalho.",
+   "B": "Justiça Federal.",
+   "C": "Justiça Federal, com recurso ao TRT.",
+   "D": "Justiça Estadual."
+  },
+  "feedbacks": {
+   "A": "Errado: a ação é contra o INSS, não contra o empregador.",
+   "B": "Errado: o art. 109, I, excepciona os acidentes do trabalho.",
+   "C": "Errado: não há essa hipótese.",
+   "D": "Correto: Súmula 15 do STJ e Súmula 501 do STF."
+  },
+  "fundamento": "CF, art. 109, I: aos juízes federais compete processar as causas em que a União, entidade autárquica ou empresa pública federal forem interessadas, exceto as de acidentes de trabalho. Súmula 15 do STJ: compete à Justiça Estadual processar e julgar os litígios decorrentes de acidente do trabalho.",
+  "caqui": "Acidente do trabalho contra o INSS: Justiça Estadual."
+ },
+ {
+  "num": 38,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Fontes de custeio",
+  "enunciado": "Sobre o financiamento da seguridade social (CF, art. 195), assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "É financiada por toda a sociedade, de forma direta e indireta, inclusive com contribuições sobre folha, receita, lucro, concursos de prognósticos e importação.",
+   "B": "É financiada exclusivamente pelas contribuições de empregados e empregadores.",
+   "C": "Incide contribuição sobre aposentadorias e pensões do RGPS.",
+   "D": "Novas fontes de custeio podem ser criadas por lei ordinária."
+  },
+  "feedbacks": {
+   "A": "Correto: art. 195, I a IV.",
+   "B": "Errado: há várias fontes e recursos orçamentários.",
+   "C": "Errado: o inciso II afasta.",
+   "D": "Errado: exige-se lei complementar (§ 4º)."
+  },
+  "fundamento": "CF, art. 195: a seguridade social será financiada por toda a sociedade, de forma direta e indireta, mediante recursos dos orçamentos e das contribuições do empregador (folha, receita/faturamento, lucro), do trabalhador (não incidindo sobre aposentadoria e pensão do RGPS), sobre concursos de prognósticos e do importador.",
+  "caqui": "Todo mundo paga a conta da seguridade."
+ },
+ {
+  "num": 39,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Anterioridade nonagesimal",
+  "enunciado": "Lei que aumentou a alíquota de contribuição previdenciária das empresas foi publicada em 10 de março.",
+  "comando": "Ela poderá ser exigida a partir de:",
+  "gabarito": "A",
+  "alternativas": {
+   "A": "90 dias após a publicação.",
+   "B": "1º de janeiro do ano seguinte, observados 90 dias.",
+   "C": "1º de janeiro do ano seguinte.",
+   "D": "imediatamente."
+  },
+  "feedbacks": {
+   "A": "Correto: CF, art. 195, § 6º.",
+   "B": "Errado: só a noventena.",
+   "C": "Errado: não se aplica a anterioridade anual.",
+   "D": "Errado: há a noventena."
+  },
+  "fundamento": "CF, art. 195, § 6º: as contribuições sociais de que trata este artigo só poderão ser exigidas após decorridos 90 dias da data da publicação da lei que as houver instituído ou modificado, não se lhes aplicando o disposto no art. 150, III, \"b\".",
+  "caqui": "Contribuição de seguridade: só a noventena."
+ },
+ {
+  "num": 40,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Regra da contrapartida",
+  "enunciado": "Lei ordinária criou novo benefício previdenciário sem indicar a respectiva fonte de custeio total.",
+  "comando": "A lei é:",
+  "gabarito": "D",
+  "alternativas": {
+   "A": "válida, pois o benefício atende à solidariedade.",
+   "B": "válida, se aprovada por maioria absoluta.",
+   "C": "válida apenas para benefícios assistenciais.",
+   "D": "inconstitucional, pois nenhum benefício pode ser criado, majorado ou estendido sem a correspondente fonte de custeio total."
+  },
+  "feedbacks": {
+   "A": "Errado: a solidariedade não afasta a regra.",
+   "B": "Errado: o quórum não supre a fonte de custeio.",
+   "C": "Errado: a regra vale para toda a seguridade.",
+   "D": "Correto: CF, art. 195, § 5º."
+  },
+  "fundamento": "CF, art. 195, § 5º: nenhum benefício ou serviço da seguridade social poderá ser criado, majorado ou estendido sem a correspondente fonte de custeio total.",
+  "caqui": "Sem dinheiro previsto, não nasce benefício."
+ },
+ {
+  "num": 41,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Alíquotas do empregado",
+  "enunciado": "Após a EC 103/2019, as contribuições do empregado, do doméstico e do avulso:",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "têm alíquota única de 11% sobre a remuneração.",
+   "B": "têm alíquotas progressivas de 7,5%, 9%, 12% e 14%, aplicadas por faixas de salário de contribuição.",
+   "C": "têm alíquota de 20% sobre a remuneração.",
+   "D": "incidem sem limite máximo."
+  },
+  "feedbacks": {
+   "A": "Errado: a alíquota é progressiva.",
+   "B": "Correto: EC 103/2019, art. 28.",
+   "C": "Errado: 20% é para CI e facultativo.",
+   "D": "Errado: o limite é o teto do RGPS."
+  },
+  "fundamento": "EC 103/2019, art. 28: até que lei altere, a contribuição do segurado empregado, doméstico e avulso será de 7,5% até 1 salário mínimo; 9% até R$ 2.000,00 (valor de 2019); 12% até R$ 3.000,00; 14% até o teto (valores reajustados anualmente), incidindo cada alíquota sobre a faixa respectiva.",
+  "caqui": "Progressiva por faixa: 7,5 – 9 – 12 – 14."
+ },
+ {
+  "num": 42,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Salário-maternidade e cota patronal",
+  "enunciado": "Empresa questiona a cobrança da contribuição previdenciária patronal sobre o salário-maternidade pago às empregadas.",
+  "comando": "Segundo o STF:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "a cobrança é constitucional, pois o salário-maternidade integra o salário de contribuição.",
+   "B": "a cobrança é inconstitucional.",
+   "C": "a cobrança é constitucional apenas para grandes empresas.",
+   "D": "a cobrança é devida apenas sobre os primeiros 60 dias."
+  },
+  "feedbacks": {
+   "A": "Errado: o STF afastou a cobrança patronal.",
+   "B": "Correto: STF, RE 576.967 (Tema 72).",
+   "C": "Errado: não há essa distinção.",
+   "D": "Errado: não há essa limitação."
+  },
+  "fundamento": "STF, RE 576.967 (Tema 72): é inconstitucional a incidência de contribuição previdenciária a cargo do empregador sobre o salário-maternidade.",
+  "caqui": "Maternidade não pode custar mais caro à empresa."
+ },
+ {
+  "num": 43,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Prazo de decadência",
+  "enunciado": "A Receita Federal quer lançar contribuições previdenciárias não declaradas de 8 anos atrás, com base no art. 45 da Lei 8.212/91.",
+  "comando": "Segundo o STF, o lançamento:",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "é válido, pois o prazo é de 10 anos.",
+   "B": "não é possível, pois as contribuições têm natureza tributária e o prazo é de 5 anos, do CTN.",
+   "C": "é válido se houver dolo.",
+   "D": "é imprescritível."
+  },
+  "feedbacks": {
+   "A": "Errado: os arts. 45 e 46 são inconstitucionais.",
+   "B": "Correto: Súmula Vinculante 8.",
+   "C": "Errado: o dolo altera só o termo inicial (CTN, art. 173), não o prazo de 5 anos.",
+   "D": "Errado: há prazo."
+  },
+  "fundamento": "Súmula Vinculante 8: são inconstitucionais o parágrafo único do art. 5º do Decreto-Lei 1.569/1977 e os arts. 45 e 46 da Lei 8.212/1991, que tratam de prescrição e decadência de crédito tributário.",
+  "caqui": "Contribuição é tributo: 5 anos, como no CTN."
+ },
+ {
+  "num": 44,
+  "exame": "Inédita — estilo FGV",
+  "titulo": "Imunidade",
+  "enunciado": "Sobre a imunidade das contribuições para a seguridade social, assinale a afirmativa correta.",
+  "comando": "",
+  "gabarito": "B",
+  "alternativas": {
+   "A": "Abrange todas as entidades sem fins lucrativos, por lei ordinária.",
+   "B": "Abrange as entidades beneficentes de assistência social que atendam às exigências estabelecidas em lei complementar.",
+   "C": "Abrange as empresas de pequeno porte.",
+   "D": "Não existe imunidade de contribuições sociais."
+  },
+  "feedbacks": {
+   "A": "Errado: exige-se lei complementar e caráter beneficente.",
+   "B": "Correto: CF, art. 195, § 7º (LC 187/2021).",
+   "C": "Errado: não há imunidade para EPP.",
+   "D": "Errado: o § 7º a prevê."
+  },
+  "fundamento": "CF, art. 195, § 7º: são isentas (imunes) de contribuição para a seguridade social as entidades beneficentes de assistência social que atendam às exigências estabelecidas em lei. O STF exige lei complementar (hoje, LC 187/2021).",
+  "caqui": "A Constituição diz \"isentas\", mas é imunidade."
+ }
+];
+let cur = 0;
+const st = {};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function init(){
+  const nv=document.getElementById('nv'), qs=document.getElementById('qs');
+  QUESTOES.forEach((q,i)=>{
+    const b=document.createElement('button'); b.textContent=q.num; b.onclick=()=>go(i); nv.appendChild(b);
+    qs.appendChild(bc(q,i));
+  });
+  go(0); us();
+}
+function bc(q,i){
+  const d=document.createElement('div'); d.className='qc'; d.id='q'+i;
+  let h='<div class="qh"><span class="qtag">Questão '+q.num+'</span><span class="qex">'+esc(q.exame)+'</span></div>';
+  h+='<div class="qt">'+esc(q.titulo)+'</div>';
+  h+='<div class="en">'+esc(q.enunciado)+'</div><div class="cm">'+esc(q.comando)+'</div>';
+  ['A','B','C','D'].forEach(l=>{
+    h+='<button class="alt" data-l="'+l+'" onclick="resp('+i+',\''+l+'\')"><span class="lt">'+l+'</span><span>'+esc(q.alternativas[l])+'</span></button>';
+  });
+  h+='<div class="fb" id="fb'+i+'"></div>';
+  h+='<div class="acts" id="ac'+i+'"><button class="b1" onclick="tF('+i+')">Ver fundamento legal</button>';
+  h+='<button class="b2" onclick="tX('+i+')">Explicação do Prof. Caqui</button>';
+  h+='<button class="b3" onclick="rst('+i+')">↺ Tentar novamente</button>';
+  h+='<span class="gab">Gabarito: <b>'+q.gabarito+'</b></span></div>';
+  h+='<div class="fu" id="fu'+i+'"><h4>📖 Fundamento legal</h4>'+esc(q.fundamento)+'</div>';
+  h+='<div class="ca" id="ca'+i+'"><h4>🍊 Explicação didática do Professor Caqui</h4>'+esc(q.caqui)+'</div>';
+  d.innerHTML=h; return d;
+}
+function resp(i,l){
+  if(st[i]) return;
+  const q=QUESTOES[i], ok=l===q.gabarito; st[i]=ok?'ok':'no';
+  document.querySelectorAll('#q'+i+' .alt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.l===q.gabarito) b.classList.add('cor');
+    else if(b.dataset.l===l) b.classList.add('err');
+  });
+  const fb=document.getElementById('fb'+i);
+  fb.className='fb '+(ok?'ok':'no');
+  fb.innerHTML=(ok?'<b>✓ Correto!</b> ':'<b>✗ Incorreto.</b> ')+esc(cl(q.feedbacks[l]))+(ok?'':' <br><b>Gabarito: '+q.gabarito+'</b> — '+esc(cl(q.feedbacks[q.gabarito])));
+  document.getElementById('ac'+i).classList.add('on');
+  nav(); us();
+}
+function tF(i){document.getElementById('fu'+i).classList.toggle('on');}
+function tX(i){document.getElementById('ca'+i).classList.toggle('on');}
+function rst(i){
+  delete st[i];
+  document.querySelectorAll('#q'+i+' .alt').forEach(b=>{b.disabled=false;b.classList.remove('cor','err');});
+  document.getElementById('fb'+i).className='fb';
+  document.getElementById('ac'+i).classList.remove('on');
+  document.getElementById('fu'+i).classList.remove('on');
+  document.getElementById('ca'+i).classList.remove('on');
+  nav(); us();
+}
+function go(i){
+  if(i<0||i>=QUESTOES.length) return;
+  document.querySelectorAll('.qc').forEach(e=>e.classList.remove('vis'));
+  document.getElementById('q'+i).classList.add('vis');
+  cur=i; nav(); upd();
+}
+function nav(){
+  document.querySelectorAll('#nv button').forEach((b,i)=>{
+    b.className=(i===cur?'act ':'')+(st[i]||'');
+  });
+}
+function upd(){
+  document.getElementById('pi').textContent=(cur+1)+' de '+QUESTOES.length;
+  document.getElementById('bp').disabled=cur===0;
+  document.getElementById('bn').disabled=cur===QUESTOES.length-1;
+}
+function us(){
+  const v=Object.values(st), a=v.filter(x=>x==='ok').length, n=QUESTOES.length;
+  document.getElementById('sR').textContent=v.length;
+  document.getElementById('sA').textContent=a;
+  document.getElementById('sE').textContent=v.length-a;
+  document.getElementById('pb').style.width=(v.length/n*100)+'%';
+  document.getElementById('pt').textContent=v.length+' de '+n+' respondidas';
+}
+init();
+</script>
+</body>
+</html>
